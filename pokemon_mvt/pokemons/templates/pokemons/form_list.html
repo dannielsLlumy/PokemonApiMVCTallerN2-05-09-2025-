@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">Lista de Formas</h2>
+    {% if forms %}
+        <ul class="list-group">
+            {% for form in forms %}
+                <li class="list-group-item">
+                    {{ form.name }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay formas registradas.</p>
+    {% endif %}
+</div>
+{% endblock %}

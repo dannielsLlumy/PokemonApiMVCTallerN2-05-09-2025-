@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Pokémons{% endblock title %}
+
+{% block content %}
+<h2 class="text-center mb-4 display-5 pokemon-title">🟡 Pokémons</h2>
+
+<a href="{% url 'pokemon_create' %}" class="btn btn-success mb-3 w-100">➕ Crear Pokémon</a>
+
+<div class="row">
+  {% for poke in page_obj %}
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm border-danger">
+      <div class="card-header bg-danger text-white text-center">
+        <h5 class="card-title text-capitalize mb-0">{{ poke.name }}</h5>
+      </div>
+      {% if poke.sprites and poke.sprites.front_default %}
+      <div class="text-center mt-2">
+        <img src="{{ poke.sprites.front_default }}" class="img-fluid" style="width:150px; height:150px; object-fit:contain;">
+      </div>
+      {% else %}
+      <div class="text-center mt-2">
+        <img src="https://via.placeholder.com/150?text=No+Image" class="img-fluid" style="width:150px; height:150px; object-fit:contain;">
+      </div>
+      {% endif %}
+      <div class="card-body text-center">
+        <a href="{% url 'pokemon_detail' poke.name %}" class="btn btn-sm btn-primary mb-1 w-100">Ver detalles</a>
+        {% if poke.id %}
+          <a href="{% url 'pokemon_edit' poke.id %}" class="btn btn-sm btn-warning mb-1 w-100">Editar</a>
+          <a href="{% url 'pokemon_delete' poke.id %}" class="btn btn-sm btn-danger mb-1 w-100">Eliminar</a>
+        {% else %}
+          <span class="badge bg-secondary">No editable</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<nav aria-label="Page navigation">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">⬅ Anterior</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">⬅ Anterior</span></li>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+      <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+      </li>
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente ➡</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Siguiente ➡</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock content %}

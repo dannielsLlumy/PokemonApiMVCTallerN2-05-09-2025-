@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">Lista de Características</h2>
+    {% if characteristics %}
+        <div class="row">
+            {% for item in characteristics %}
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 text-center shadow-sm">
+                    <h5 class="card-title">{{ item.stat|capfirst }}</h5>
+                    <p class="card-text">{{ item.description }}</p>
+                    <a href="{{ item.url }}" target="_blank" class="btn btn-sm btn-primary mt-2">Ver más</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No hay características registradas.</p>
+    {% endif %}
+</div>
+{% endblock %}

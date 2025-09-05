@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">Lista de Abilidades</h2>
+    {% if abilities %}
+        <ul class="list-group">
+            {% for ability in abilities %}
+                <li class="list-group-item">
+                    {{ ability.name }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay habilidades registradas.</p>
+    {% endif %}
+</div>
+{% endblock %}

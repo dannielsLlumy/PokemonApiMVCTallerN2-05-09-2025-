@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Formulario Pokémon{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ form.instance.pk|yesno:"Editar Pokémon,Crear Pokémon" }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">💾 Guardar</button>
+        <a href="{% url 'pokemon_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

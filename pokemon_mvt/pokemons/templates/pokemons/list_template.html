@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-center mb-4 display-5 pokemon-title">{{ title }}</h2>
+
+{% if items %}
+<div class="row">
+    {% for item in items %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100" style="border: 2px solid #ffcb05; border-radius: 1rem; background: linear-gradient(145deg, #fff6b2, #ffe600);">
+            
+            <!-- Imagen -->
+<div class="text-center mt-2">
+    {% if item.sprites %}
+        <img src="{{ item.sprites.front_default }}" class="img-fluid" style="width:120px; height:120px; object-fit:contain;">
+    {% elif item.image_url %}
+        <img src="{{ item.image_url }}" class="img-fluid" style="width:120px; height:120px; object-fit:contain;">
+    {% else %}
+        <img src="https://via.placeholder.com/120?text=No+Image" class="img-fluid" style="width:120px; height:120px; object-fit:contain;">
+    {% endif %}
+</div>
+
+<!-- Nombre -->
+<div class="card-header text-center text-dark" style="font-weight:bold;">
+    <h5 class="mb-0 text-capitalize">
+        {% if item.name %}
+            {{ item.name }}
+        {% elif item.title %}
+            {{ item.title }}
+        {% else %}
+            Sin nombre
+        {% endif %}
+    </h5>
+</div>
+
+<!-- Descripción -->
+<div class="card-body text-center">
+    {% if item.description %}
+        <p class="card-text">{{ item.description|truncatewords:15 }}</p>
+    {% elif item.detail %}
+        <p class="card-text">{{ item.detail|truncatewords:15 }}</p>
+    {% endif %}
+
+                <!-- Botón “Ver más” -->
+                {% if item.url %}
+                    <a href="{{ item.url }}" target="_blank" class="btn btn-sm btn-primary mt-2 w-100">Ver más 🔗</a>
+                {% elif item.get_absolute_url %}
+                    <a href="{{ item.get_absolute_url }}" class="btn btn-sm btn-primary mt-2 w-100">Ver más 🔗</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center">No hay elementos registrados.</p>
+{% endif %}
+{% endblock content %}

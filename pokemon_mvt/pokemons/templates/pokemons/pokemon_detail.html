@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Detalles de {{ pokemon.name|capfirst }}{% endblock title %}
+
+{% block content %}
+<div class="card shadow-sm border-primary mb-4">
+  <div class="card-header bg-primary text-white text-center">
+    <h2 class="mb-0 text-capitalize">{{ pokemon.name }}</h2>
+  </div>
+
+  <div class="text-center mt-3">
+    {% if pokemon.sprites.front_default %}
+      <img src="{{ pokemon.sprites.front_default }}" class="img-fluid" style="width:200px; height:200px; object-fit:contain;">
+    {% else %}
+      <img src="https://via.placeholder.com/200?text=No+Image" class="img-fluid" style="width:200px; height:200px; object-fit:contain;">
+    {% endif %}
+  </div>
+
+  <div class="card-body">
+    <p><strong>ID:</strong> {{ pokemon.id }}</p>
+    <p><strong>Altura:</strong> {{ pokemon.height }}</p>
+    <p><strong>Peso:</strong> {{ pokemon.weight }}</p>
+    <p><strong>Experiencia base:</strong> {{ pokemon.base_experience }}</p>
+    <p><strong>Hábitat:</strong> {{ habitat }}</p>
+
+    <h5 class="mt-3">Habilidades:</h5>
+    <ul>
+      {% for ability in pokemon.abilities %}
+      <li class="text-capitalize">{{ ability.ability.name }}</li>
+      {% empty %}
+      <li>No tiene habilidades registradas.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<div class="text-center mb-4">
+  <a href="{% url 'pokemon_list' %}" class="btn btn-secondary">⬅ Volver</a>
+  {% if pokemon_db %}
+    <a href="{% url 'pokemon_edit' pokemon_db.id %}" class="btn btn-warning">✏️ Editar</a>
+    <a href="{% url 'pokemon_delete' pokemon_db.id %}" class="btn btn-danger">🗑️ Eliminar</a>
+  {% else %}
+    <a href="{% url 'pokemon_save' pokemon.name %}" class="btn btn-success">💾 Guardar en mis Pokémons</a>
+  {% endif %}
+</div>
+{% endblock content %}
